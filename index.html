@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Haz Que Pase</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --turq1:#00bfa5;
+  --turq2:#80deea;
+  --accent:#ffd600;
+  --dark:#004d40;
+  --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Poppins',sans-serif;background:linear-gradient(120deg,var(--turq1),var(--turq2));background-size:400% 400%;animation:bgMove 12s ease-in-out infinite;color:var(--dark);}
+@keyframes bgMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+header{position:fixed;top:0;left:0;right:0;height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);color:var(--white);z-index:50;text-align:center;padding-top:8px;}
+header .logo{font-weight:700;font-size:1.8rem;letter-spacing:1px;text-transform:uppercase;text-shadow:0 2px 8px rgba(0,0,0,0.12);}
+header .subtitle{font-size:0.85rem;margin-top:2px;color:rgba(255,255,255,0.95);}
+.app{padding:90px 16px 90px;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center;}
+.section{width:100%;max-width:640px;background:rgba(255,255,255,0.95);border-radius:14px;padding:16px;box-shadow:0 8px 20px rgba(0,0,0,0.12);}
+.hero{background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;height:300px;border-radius:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;color:white;text-shadow:0 2px 8px rgba(0,0,0,0.4);}
+.hero h1{font-size:1.8rem;font-weight:700;margin-bottom:12px;}
+.hero button{background:var(--accent);color:var(--dark);padding:10px 18px;border-radius:28px;font-weight:600;border:none;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,0.2);}
+.card-title{font-weight:700;font-size:1.2rem;margin-bottom:8px;}
+.gallery,.media-list,.msg-list,.testimonios{display:flex;flex-direction:column;gap:10px;max-height:320px;overflow:auto;}
+.item{display:flex;gap:10px;align-items:flex-start;background:linear-gradient(90deg, rgba(0,191,165,0.06), rgba(128,222,234,0.04));padding:10px;border-radius:10px;}
+.item img{width:86px;height:86px;object-fit:cover;border-radius:8px;}
+.item .txt{font-size:0.95rem;text-align:left;}
+input,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(0,0,0,0.08);font-size:0.95rem;outline:none;}
+textarea{min-height:90px;resize:vertical;}
+.btn{display:inline-block;background:var(--turq1);color:var(--white);padding:10px 18px;border-radius:28px;font-weight:600;border:none;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,0.12);}
+.btn.secondary{background:var(--accent);color:var(--dark);}
+.bottom-nav{position:fixed;bottom:12px;left:12px;right:12px;height:62px;background:linear-gradient(90deg, rgba(255,255,255,0.95), rgba(255,255,255,0.95));border-radius:14px;display:flex;justify-content:space-around;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,0.18);z-index:40;}
+.nav-btn{font-size:0.9rem;color:var(--dark);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;}
+.nav-btn svg{width:20px;height:20px;opacity:0.9;}
+.nav-active{color:var(--turq1);font-weight:700;}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Haz Que Pase</div>
+<div class="subtitle">Cada día es una nueva oportunidad para avanzar</div>
+</header>
+
+<div class="app">
+  <!-- HERO -->
+  <div class="hero section">
+    <h1>Bienvenido a Haz Que Pase</h1>
+    <p>Inspírate y comparte tu motivación</p>
+    <button onclick="document.getElementById('frases').scrollIntoView({behavior:'smooth'})">Comenzar</button>
+  </div>
+
+  <!-- SOBRE -->
+  <div class="section" id="sobre">
+    <div class="card-title">Sobre Haz Que Pase</div>
+    <p>Haz Que Pase nace para inspirarte cada día, con frases motivacionales, reflexiones y la posibilidad de compartir tu historia. Nuestra misión es recordarte que cada paso, por pequeño que sea, cuenta.</p>
+    <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=800&q=80" style="width:100%;border-radius:12px;margin-top:10px;">
+  </div>
+
+  <!-- FRASES / TESTIMONIOS -->
+  <div class="section" id="frases">
+    <div class="card-title">Frases motivacionales</div>
+    <div class="phrase" id="frase">Cada día es una nueva oportunidad para avanzar.</div>
+    <button class="btn" id="btnNueva">Nueva Frase</button>
+    <div class="testimonios" id="testimonios">
+      <div class="item"><b>María:</b> “Haz Que Pase me recuerda que puedo lograr cualquier cosa.”</div>
+      <div class="item"><b>Juan:</b> “Cada frase me motiva a mejorar mi día.”</div>
+    </div>
+  </div>
+
+  <!-- GALERÍA -->
+  <div class="section" id="galeria">
+    <div class="card-title">Reflexiones compartidas</div>
+    <input id="photoInput" type="file" accept="image/*">
+    <input id="photoTitle" type="text" placeholder="Título breve (opcional)">
+    <textarea id="photoText" placeholder="Escribí tu reflexión aquí..."></textarea>
+    <button class="btn" id="btnAddPhoto">Agregar Reflexión</button>
+    <div class="gallery" id="gallery"></div>
+  </div>
+
+  <!-- MULTIMEDIA -->
+  <div class="section" id="multimedia">
+    <div class="card-title">Audios y Videos</div>
+    <input id="mediaInput" type="file" accept="audio/*,video/*">
+    <input id="mediaTitle" type="text" placeholder="Título breve (opcional)">
+    <div class="media-list" id="mediaList"></div>
+  </div>
+
+  <!-- CONTACTO -->
+  <div class="section" id="contacto">
+    <div class="card-title">Contactame</div>
+    <input id="contactName" type="text" placeholder="Tu nombre">
+    <input id="contactEmail" type="email" placeholder="Tu correo">
+    <textarea id="contactMsg" placeholder="Tu mensaje"></textarea>
+    <button class="btn" id="btnSendContact">Enviar Mensaje</button>
+    <div class="msg-list" id="msgList"></div>
+  </div>
+</div>
+
+<!-- MENÚ INFERIOR -->
+<nav class="bottom-nav">
+  <div class="nav-btn nav-active" data-target="hero">Inicio</div>
+  <div class="nav-btn" data-target="sobre">Sobre</div>
+  <div class="nav-btn" data-target="frases">Frases</div>
+  <div class="nav-btn" data-target="galeria">Galería</div>
+  <div class="nav-btn" data-target="multimedia">Multimedia</div>
+  <div class="nav-btn" data-target="contacto">Contacto</div>
+</nav>
+
+<script>
+// FRASES
+const frases = ["Cree en ti, incluso cuando nadie más lo haga.","El momento perfecto es ahora.","Los sueños no funcionan si tú no trabajas por ellos.","Cada paso cuenta, aunque sea pequeño.","Hazlo con miedo, pero hazlo.","El cambio comienza en una decisión.","No esperes a tener ganas, actúa y las ganas llegarán.","Transforma tus caídas en impulso.","Nada cambia si tú no cambias.","Haz que pase."];
+const fraseEl = document.getElementById('frase');
+document.getElementById('btnNueva').addEventListener('click', ()=>{
+  const index=Math.floor(Math.random()*frases.length);
+  fraseEl.textContent=frases[index];
+});
+
+// NAVEGACIÓN
+const sections=document.querySelectorAll('.section');
+const navBtns=document.querySelectorAll('.nav-btn');
+navBtns.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const target=document.getElementById(btn.dataset.target);
+    target.scrollIntoView({behavior:'smooth'});
+    navBtns.forEach(b=>b.classList.remove('nav-active'));
+    btn.classList.add('nav-active');
+  });
+});
+
+// GALERÍA LOCAL
+const gallery=document.getElementById('gallery');
+const btnAddPhoto=document.getElementById('btnAddPhoto');
+const photoInput=document.getElementById('photoInput');
+const photoText=document.getElementById('photoText');
+const photoTitle=document.getElementById('photoTitle');
+
+function loadPhotos(){
+  gallery.innerHTML='';
+  const items=JSON.parse(localStorage.getItem('photos')||'[]');
+  items.forEach(i=>{
+    const div=document.createElement('div'); div.className='item';
+    const img=document.createElement('img'); img.src=i.src;
+    const txt=document.createElement('div'); txt.className='txt'; txt.innerHTML=`<b>${i.title||''}</b><br>${i.text}`;
+    div.appendChild(img); div.appendChild(txt); gallery.appendChild(div);
+  });
+}
+loadPhotos();
+btnAddPhoto.addEventListener('click', ()=>{
+  if(photoInput.files[0]){
+    const reader=new FileReader();
+    reader.onload=()=>{
+      const items=JSON.parse(localStorage.getItem('photos')||'[]');
+      items.push({src:reader.result,text:photoText.value,title:photoTitle.value});
+      localStorage.setItem('photos',JSON.stringify(items));
+      photoText.value=''; photoTitle.value=''; photoInput.value='';
+      loadPhotos();
+    };
+    reader.readAsDataURL(photoInput.files[0]);
+  }
+});
+
+// CONTACTO LOCAL
+const btnSendContact=document.getElementById('btnSendContact');
+const msgList=document.getElementById('msgList');
+function loadMsgs(){
+  msgList.innerHTML='';
+  const msgs=JSON.parse(localStorage.getItem('msgs')||'[]');
+  msgs.forEach(m=>{
+    const div=document.createElement('div'); div.className='item txt';
+    div.innerHTML=`<b>${m.name}</b> (${m.email})<br>${m.msg}`;
+    msgList.appendChild(div);
+  });
+}
+loadMsgs();
+btnSendContact.addEventListener('click', ()=>{
+  const name=document.getElementById('contactName').value;
+  const email=document.getElementById('contactEmail').value;
+  const msg=document.getElementById('contactMsg').value;
+  if(name && email && msg){
+    const msgs=JSON.parse(localStorage.getItem('msgs')||'[]');
+    msgs.push({name,email,msg});
+    localStorage.setItem('msgs',JSON.stringify(msgs));
+    document.getElementById('contactName').value='';
+    document.getElementById('contactEmail').value='';
+    document.getElementById('contactMsg').value='';
+    loadMsgs();
+  }
+});
+</script>
+</body>
+</html>
